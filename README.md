@@ -153,7 +153,7 @@ See more bots in [QTradeX AI Agents](https://github.com/squidKid-deluxe/QTradeX-
 
 ### On-chain DEX data
 
-Backtest against on-chain DEX pools with [DexPaprika](https://docs.dexpaprika.com) (36 chains, no API key). Set `exchange="dexpaprika"` and pass the pool as `network/address`:
+Backtest against on-chain DEX pools with [DexPaprika](https://docs.dexpaprika.com) (30+ chains, no API key needed to start). Set `exchange="dexpaprika"` and pass the pool as `network/address`:
 
 ```python
 data = qx.Data(
