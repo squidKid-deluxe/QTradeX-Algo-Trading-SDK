@@ -332,13 +332,15 @@ def get_discrete_data(rpc, market, start):
 
 def fetch_candles(rpc, market, start, stop, candle_size):
     """
-    Fetches candles for a given market, with a given chart type, from the SQL database.
+    Build candles from the market's trade history.
     Args:
         rpc (object): The RPC client instance.
-        market (str): The market in the format of "<base_symbol>:<quote_symbol>"
-        chart_type (str): The chart type that specifies how the candle data is formatted
+        market (str): The market to query.
+        start (float): Start time in Unix seconds.
+        stop (float): Ignored. The trade history query uses the current time.
+        candle_size (int): Candle duration in seconds.
     Returns:
-        dict: The candle data, with keys are period and values being the list of data.
+        list: Candle dictionaries in ascending timestamp order.
     """
     # Update the candle data in the database
     candles, stop = get_discrete_data(rpc, market, start)
