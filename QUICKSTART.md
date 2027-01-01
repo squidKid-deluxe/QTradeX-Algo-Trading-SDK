@@ -40,13 +40,13 @@ class Bot(qx.BaseBot):
     def __init__(self):
         self.tune = {
             "ema_period": 14.0,
-            "buy_factor": 1.05,
-            "sell_factor": 0.95,
+            "buy_factor": 0.98,
+            "sell_factor": 1.02,
         }
         self.clamps = {
             "ema_period": [5, 14, 100, 1],
-            "buy_factor": [1.0, 1.05, 4.0, 1],
-            "sell_factor": [1.0, 0.95, 4.0, 1],
+            "buy_factor": [0.96, 0.98, 1.0, 1],
+            "sell_factor": [1.0, 1.02, 1.04, 1],
         }
 
     def indicators(self, data):
@@ -57,14 +57,14 @@ class Bot(qx.BaseBot):
     def strategy(self, tick_info, indicators):
         price = tick_info["close"]
         ema = indicators["ema"]
-        if price < ema * 0.98:
+        if price < ema * self.tune["buy_factor"]:
             return qx.Buy()
-        elif price > ema * 1.02:
+        elif price > ema * self.tune["sell_factor"]:
             return qx.Sell()
         return qx.Thresholds(buying=price * 0.99, selling=price * 1.01)
 
     def fitness(self, states, raw_states, asset, currency):
-        return ["roi", "sortino", "maximum_drawdown"], {}
+        return ["roi", "sortino_ratio", "maximum_drawdown"], {}
 ```
 
 ### Configuring bot parameters
@@ -75,7 +75,7 @@ class Bot(qx.BaseBot):
 param_name → [min, midpoint, max, clamp_flag]
 ```
 
-Set `clamp_flag` to `0` to exclude a parameter from optimization, or omit the entry.
+Keep a `self.clamps` entry for each parameter in `self.tune`. To keep a parameter fixed during QPSO optimization, set its `clamp_flag` to `0`. For example, use `[5, 14, 100, 0]` to keep `ema_period` fixed while tuning the two price factors.
 
 ### Defining indicators
 
